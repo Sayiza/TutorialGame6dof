@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/free_camera.gd" id="1_cam"]
+[ext_resource type="Script" path="res://scripts/spinner.gd" id="2_spin"]
+[ext_resource type="Script" path="res://scripts/bobber.gd" id="3_bob"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.13, 0.22, 0.42, 1)
+sky_horizon_color = Color(0.62, 0.5, 0.42, 1)
+ground_bottom_color = Color(0.06, 0.06, 0.08, 1)
+ground_horizon_color = Color(0.62, 0.5, 0.42, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="FloorMat"]
+albedo_color = Color(0.32, 0.32, 0.35, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh"]
+
+[sub_resource type="StandardMaterial3D" id="RedMat"]
+albedo_color = Color(0.75, 0.12, 0.1, 1)
+roughness = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh"]
+radius = 0.8
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="ChromeMat"]
+albedo_color = Color(0.9, 0.9, 0.92, 1)
+metallic = 1.0
+roughness = 0.08
+
+[sub_resource type="TorusMesh" id="TorusMesh"]
+inner_radius = 0.45
+outer_radius = 0.8
+
+[sub_resource type="StandardMaterial3D" id="GoldMat"]
+albedo_color = Color(1, 0.75, 0.3, 1)
+metallic = 1.0
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="OrbMesh"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="OrbMat"]
+albedo_color = Color(0.2, 0.8, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.8, 1, 1)
+emission_energy_multiplier = 6.0
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.383, 0.321, 0, 0.643, 0.766, -0.5, -0.663, 0.557, 0, 10, 0)
+light_color = Color(1, 0.88, 0.75, 1)
+light_energy = 0.7
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("FloorMesh")
+surface_material_override/0 = SubResource("FloorMat")
+
+[node name="SpinningCube" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 0)
+mesh = SubResource("BoxMesh")
+surface_material_override/0 = SubResource("RedMat")
+script = ExtResource("2_spin")
+
+[node name="ChromeSphere" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -2)
+mesh = SubResource("SphereMesh")
+surface_material_override/0 = SubResource("ChromeMat")
+
+[node name="GoldTorus" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
+mesh = SubResource("TorusMesh")
+surface_material_override/0 = SubResource("GoldMat")
+script = ExtResource("2_spin")
+rotation_speed_deg = Vector3(60, 0, 30)
+
+[node name="OrbPivot" type="Node3D" parent="."]
+script = ExtResource("2_spin")
+rotation_speed_deg = Vector3(0, 30, 0)
+
+[node name="Orb" type="Node3D" parent="OrbPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 0)
+script = ExtResource("3_bob")
+
+[node name="OrbMesh" type="MeshInstance3D" parent="OrbPivot/Orb"]
+mesh = SubResource("OrbMesh")
+surface_material_override/0 = SubResource("OrbMat")
+
+[node name="OrbLight" type="OmniLight3D" parent="OrbPivot/Orb"]
+light_color = Color(0.2, 0.8, 1, 1)
+light_energy = 3.0
+omni_range = 6.0
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0, 3, 9)
+script = ExtResource("1_cam")

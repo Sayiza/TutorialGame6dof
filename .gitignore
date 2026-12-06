@@ -1,0 +1,10 @@
+# Godot 4 cache / imported-asset data (regenerated automatically when a project is opened)
+.godot/
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
+*.tmp
+
+# Exported game builds
+/builds/
