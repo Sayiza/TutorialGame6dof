@@ -7,8 +7,8 @@ Engine: Godot 4.7.2 (`C:\Work\Godot`), scripting in GDScript.
 
 | # | Tutorial | Topics | Status |
 |---|---|---|---|
-| 01 | [Hello 3D](tutorials/01_hello_3d/README.md) | nodes, scenes, transforms, game loop, input, lighting basics | ready |
-| 02 | 6DoF flight | physics bodies, 3D rotation, inertia | planned |
+| 01 | [Hello 3D](tutorials/01_hello_3d/README.md) | nodes, scenes, transforms, game loop, input, lighting basics | done |
+| 02 | [6DoF flight](tutorials/02_6dof_flight/README.md) | physics bodies, 3D rotation, inertia, CSG, HUD | ready |
 | 03 | Shooting & collisions | instancing, collision layers, signals | planned |
 | 04 | Corridors & modern lighting | level building, imported assets, GI, fog | planned |
 | 05 | Multiplayer basics | client/server, authority, state sync | planned |
