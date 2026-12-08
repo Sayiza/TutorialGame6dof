@@ -1,26 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dl4cd2r6qdcgc"]
 
-[ext_resource type="Script" path="res://scripts/free_camera.gd" id="1_cam"]
-[ext_resource type="Script" path="res://scripts/spinner.gd" id="2_spin"]
-[ext_resource type="Script" path="res://scripts/bobber.gd" id="3_bob"]
+[ext_resource type="Script" uid="uid://bjyq2nmdpxya4" path="res://scripts/free_camera.gd" id="1_cam"]
+[ext_resource type="Script" uid="uid://drmqy1j6dehfd" path="res://scripts/spinner.gd" id="2_spin"]
+[ext_resource type="Script" uid="uid://1vqaw4ol8b4d" path="res://scripts/bobber.gd" id="3_bob"]
 
-[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
-sky_top_color = Color(0.13, 0.22, 0.42, 1)
-sky_horizon_color = Color(0.62, 0.5, 0.42, 1)
-ground_bottom_color = Color(0.06, 0.06, 0.08, 1)
-ground_horizon_color = Color(0.62, 0.5, 0.42, 1)
+[sub_resource type="Sky" id="Sky_h2yge"]
 
-[sub_resource type="Sky" id="Sky"]
-sky_material = SubResource("SkyMat")
-
-[sub_resource type="Environment" id="Env"]
+[sub_resource type="Environment" id="Environment_1bvp3"]
 background_mode = 2
-sky = SubResource("Sky")
-ambient_light_source = 3
-reflected_light_source = 2
+background_energy_multiplier = 0.05
+sky = SubResource("Sky_h2yge")
 tonemap_mode = 3
 ssao_enabled = true
+sdfgi_enabled = true
 glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0139
+volumetric_fog_albedo = Color(0.1494745, 0.14947453, 0.1494745, 1)
 
 [sub_resource type="PlaneMesh" id="FloorMesh"]
 size = Vector2(40, 40)
@@ -53,6 +49,11 @@ albedo_color = Color(1, 0.75, 0.3, 1)
 metallic = 1.0
 roughness = 0.3
 
+[sub_resource type="SphereMesh" id="SphereMesh_lfxu0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_odlsx"]
+albedo_color = Color(0.20392157, 0.20392157, 0.078431375, 1)
+
 [sub_resource type="SphereMesh" id="OrbMesh"]
 radius = 0.2
 height = 0.4
@@ -63,57 +64,86 @@ emission_enabled = true
 emission = Color(0.2, 0.8, 1, 1)
 emission_energy_multiplier = 6.0
 
-[node name="Main" type="Node3D"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_lfxu0"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r6c0r"]
+albedo_color = Color(0.61960787, 0.34509805, 0.77254903, 1)
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Main" type="Node3D" unique_id=491244733]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=559058627]
+environment = SubResource("Environment_1bvp3")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1963103687]
 transform = Transform3D(0.866, -0.383, 0.321, 0, 0.643, 0.766, -0.5, -0.663, 0.557, 0, 10, 0)
 light_color = Color(1, 0.88, 0.75, 1)
-light_energy = 0.7
+light_energy = 0.017
 shadow_enabled = true
 
-[node name="Floor" type="MeshInstance3D" parent="."]
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1344606604]
 mesh = SubResource("FloorMesh")
 surface_material_override/0 = SubResource("FloorMat")
 
-[node name="SpinningCube" type="MeshInstance3D" parent="."]
+[node name="SpinningCube" type="MeshInstance3D" parent="." unique_id=1239160763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 0)
 mesh = SubResource("BoxMesh")
 surface_material_override/0 = SubResource("RedMat")
 script = ExtResource("2_spin")
+rotation_speed_deg = Vector3(0, 0, 200)
 
-[node name="ChromeSphere" type="MeshInstance3D" parent="."]
+[node name="ChromeSphere" type="MeshInstance3D" parent="." unique_id=527759383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -2)
 mesh = SubResource("SphereMesh")
 surface_material_override/0 = SubResource("ChromeMat")
 
-[node name="GoldTorus" type="MeshInstance3D" parent="."]
+[node name="GoldTorus" type="MeshInstance3D" parent="." unique_id=1707648786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
 mesh = SubResource("TorusMesh")
 surface_material_override/0 = SubResource("GoldMat")
 script = ExtResource("2_spin")
 rotation_speed_deg = Vector3(60, 0, 30)
 
-[node name="OrbPivot" type="Node3D" parent="."]
+[node name="OrbPivot" type="Node3D" parent="." unique_id=440547428]
 script = ExtResource("2_spin")
-rotation_speed_deg = Vector3(0, 30, 0)
+rotation_speed_deg = Vector3(0, -30, 0)
 
-[node name="Orb" type="Node3D" parent="OrbPivot"]
+[node name="Orb" type="Node3D" parent="OrbPivot" unique_id=770553054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, 0)
 script = ExtResource("3_bob")
 
-[node name="OrbMesh" type="MeshInstance3D" parent="OrbPivot/Orb"]
+[node name="MoonPivot" type="Node3D" parent="OrbPivot/Orb" unique_id=479990880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007, 0, 0)
+script = ExtResource("2_spin")
+rotation_speed_deg = Vector3(0, 390, 0)
+
+[node name="MoonExercise3" type="MeshInstance3D" parent="OrbPivot/Orb/MoonPivot" unique_id=1698333283]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 1)
+mesh = SubResource("SphereMesh_lfxu0")
+surface_material_override/0 = SubResource("StandardMaterial3D_odlsx")
+
+[node name="OrbMesh" type="MeshInstance3D" parent="OrbPivot/Orb" unique_id=99906835]
 mesh = SubResource("OrbMesh")
 surface_material_override/0 = SubResource("OrbMat")
 
-[node name="OrbLight" type="OmniLight3D" parent="OrbPivot/Orb"]
+[node name="OrbLight" type="OmniLight3D" parent="OrbPivot/Orb" unique_id=856037439]
 light_color = Color(0.2, 0.8, 1, 1)
 light_energy = 3.0
-omni_range = 6.0
 shadow_enabled = true
+omni_range = 6.0
 
-[node name="Camera" type="Camera3D" parent="."]
+[node name="Camera" type="Camera3D" parent="." unique_id=680140957]
 transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0, 3, 9)
 script = ExtResource("1_cam")
+
+[node name="CylinderExercise2" type="MeshInstance3D" parent="." unique_id=64722186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0248866, 0, 0)
+mesh = SubResource("CylinderMesh_lfxu0")
+surface_material_override/0 = SubResource("StandardMaterial3D_r6c0r")
+script = ExtResource("3_bob")
+frequency = 2.5
+
+[node name="OmniLight3D1" type="OmniLight3D" parent="." unique_id=1153816520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+light_color = Color(1, 1, 0.4862745, 1)
+light_energy = 3.0
+omni_range = 8.0

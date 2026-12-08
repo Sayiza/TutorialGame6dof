@@ -14,12 +14,18 @@ extends Camera3D
 
 var _yaw: float = 0.0   # rotation around the world's vertical (Y) axis
 var _pitch: float = 0.0 # rotation around the camera's sideways (X) axis
-
+var original_position
+var init_yaw: float
+var init_pitch: float
+var move_speed_i: float
 
 func _ready() -> void:
 	_yaw = rotation.y
 	_pitch = rotation.x
-
+	original_position = transform
+	move_speed_i = move_speed
+	init_yaw = _yaw
+	init_pitch = _pitch
 
 # Called for input events (key presses, mouse moves, ...) that the UI didn't consume.
 # This is event-driven, like a listener in Java: it runs only when something happens.
@@ -36,7 +42,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	elif event.is_action_pressed("quit"):
 		get_tree().quit()
-
+		
+	elif event.is_action_pressed("resetview"):
+		_yaw = init_yaw
+		_pitch = init_pitch
+		transform = original_position
+		
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
+		move_speed_i = move_speed_i * 1.2
+		
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
+		move_speed_i = move_speed_i / 1.2
 
 # In contrast, movement is *polled* every frame: "is the key held down right now?"
 func _process(delta: float) -> void:
@@ -50,5 +66,5 @@ func _process(delta: float) -> void:
 	var direction := transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)
 	direction += Vector3.UP * vertical
 
-	var speed := move_speed * (boost_multiplier if Input.is_action_pressed("boost") else 1.0)
+	var speed := move_speed_i * (boost_multiplier if Input.is_action_pressed("boost") else 1.0)
 	position += direction.normalized() * speed * delta
