@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/target.gd" id="1_target"]
+
+[sub_resource type="SphereShape3D" id="TargetShape"]
+radius = 0.9
+
+[sub_resource type="StandardMaterial3D" id="CoreMat"]
+albedo_color = Color(0.8, 0.1, 0.1, 1)
+metallic = 0.5
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.15, 0.1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="SphereMesh" id="CoreMesh"]
+material = SubResource("CoreMat")
+radius = 0.7
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="RingMat"]
+albedo_color = Color(0.7, 0.7, 0.75, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="TorusMesh" id="RingMesh"]
+material = SubResource("RingMat")
+inner_radius = 0.85
+outer_radius = 1.0
+
+[node name="Target" type="StaticBody3D" groups=["targets"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_target")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+shape = SubResource("TargetShape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Core" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("CoreMesh")
+
+[node name="Ring" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0)
+mesh = SubResource("RingMesh")

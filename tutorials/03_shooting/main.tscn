@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/ship.gd" id="2_ship"]
+[ext_resource type="PackedScene" path="res://bullet.tscn" id="3_bullet"]
+[ext_resource type="PackedScene" path="res://target.tscn" id="4_target"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.01, 0.01, 0.015, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.33, 0.4, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.012
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.36, 0.37, 0.4, 1)
+metallic = 0.3
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="PillarMat"]
+albedo_color = Color(0.55, 0.48, 0.42, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="PanelMat"]
+albedo_color = Color(0.1, 0.6, 0.7, 1)
+emission_enabled = true
+emission = Color(0.15, 0.75, 0.9, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SphereShape3D" id="ShipShape"]
+radius = 0.6
+
+[node name="Main" type="Node3D" node_paths=PackedStringArray("score_label", "message_label")]
+script = ExtResource("1_main")
+score_label = NodePath("HUD/ScoreLabel")
+message_label = NodePath("HUD/MessageLabel")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Level" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Outer" type="CSGBox3D" parent="Level"]
+size = Vector3(44, 20, 44)
+material = SubResource("WallMat")
+
+[node name="Inner" type="CSGBox3D" parent="Level"]
+operation = 2
+size = Vector3(40, 16, 40)
+material = SubResource("WallMat")
+
+[node name="PillarA" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+size = Vector3(3, 16, 3)
+material = SubResource("PillarMat")
+
+[node name="PillarB" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 3)
+size = Vector3(3, 16, 3)
+material = SubResource("PillarMat")
+
+[node name="Block" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, -2)
+size = Vector3(6, 3, 6)
+material = SubResource("PillarMat")
+
+[node name="PanelLeft" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 2, -6)
+size = Vector3(0.4, 1.5, 8)
+material = SubResource("PanelMat")
+
+[node name="PanelRight" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.9, -2, 6)
+size = Vector3(0.4, 1.5, 8)
+material = SubResource("PanelMat")
+
+[node name="PanelBack" type="CSGBox3D" parent="Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -19.9)
+size = Vector3(10, 1.5, 0.4)
+material = SubResource("PanelMat")
+
+[node name="RedLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 5, -14)
+light_color = Color(1, 0.3, 0.2, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 18.0
+
+[node name="BlueLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -4, -12)
+light_color = Color(0.3, 0.55, 1, 1)
+light_energy = 3.0
+shadow_enabled = true
+omni_range = 18.0
+
+[node name="WarmLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 12)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 1.5
+shadow_enabled = true
+omni_range = 16.0
+
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="Target1" parent="Targets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -6)
+
+[node name="Target2" parent="Targets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4, -14)
+
+[node name="Target3" parent="Targets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -3, -15)
+
+[node name="Target4" parent="Targets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -4, 10)
+
+[node name="Target5" parent="Targets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 5, 10)
+
+[node name="Target6" parent="Targets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 6, -17)
+points = 25
+spin_speed = 3.0
+
+[node name="Projectiles" type="Node3D" parent="."]
+
+[node name="Ship" type="CharacterBody3D" parent="." node_paths=PackedStringArray("bullet_parent", "speed_label")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("2_ship")
+bullet_scene = ExtResource("3_bullet")
+bullet_parent = NodePath("../Projectiles")
+speed_label = NodePath("../HUD/SpeedLabel")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="Ship"]
+shape = SubResource("ShipShape")
+
+[node name="Camera" type="Camera3D" parent="Ship"]
+current = true
+fov = 80.0
+
+[node name="Headlight" type="SpotLight3D" parent="Ship"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.2)
+light_energy = 3.0
+shadow_enabled = true
+spot_range = 35.0
+spot_angle = 25.0
+
+[node name="Muzzle" type="Marker3D" parent="Ship"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.3)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="SpeedLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 400.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 22
+text = "Speed: 0.0 m/s"
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -520.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 50.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 22
+text = "Score: 0"
+horizontal_alignment = 2
+
+[node name="Crosshair" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -140.0
+offset_right = 400.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
+theme_override_font_sizes/font_size = 48
+text = "All targets destroyed!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Help" type="Label" parent="HUD"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -44.0
+offset_right = 1400.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+text = "Left mouse: fire   Mouse: look   WASD: move   Space / Ctrl: up / down   Q / E: roll   Shift: boost   F: light   Tab: free mouse   Esc: quit"
