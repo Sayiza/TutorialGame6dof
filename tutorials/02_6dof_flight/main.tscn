@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ccv5418blclj4"]
 
-[ext_resource type="Script" path="res://scripts/ship.gd" id="1_ship"]
+[ext_resource type="Script" uid="uid://crwg8pk37ys4y" path="res://scripts/ship.gd" id="1_ship"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
@@ -24,54 +24,54 @@ albedo_color = Color(0.55, 0.48, 0.42, 1)
 metallic = 0.6
 roughness = 0.4
 
-[sub_resource type="StandardMaterial3D" id="PanelMat"]
-albedo_color = Color(0.1, 0.6, 0.7, 1)
-emission_enabled = true
-emission = Color(0.15, 0.75, 0.9, 1)
-emission_energy_multiplier = 2.5
-
 [sub_resource type="StandardMaterial3D" id="RingMat"]
 albedo_color = Color(1, 0.5, 0.15, 1)
 emission_enabled = true
 emission = Color(1, 0.45, 0.1, 1)
 emission_energy_multiplier = 4.0
 
+[sub_resource type="StandardMaterial3D" id="PanelMat"]
+albedo_color = Color(0.1, 0.6, 0.7, 1)
+emission_enabled = true
+emission = Color(0.15, 0.75, 0.9, 1)
+emission_energy_multiplier = 2.5
+
 [sub_resource type="SphereShape3D" id="ShipShape"]
 radius = 0.6
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1510223822]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=286704875]
 environment = SubResource("Env")
 
-[node name="Level" type="CSGCombiner3D" parent="."]
+[node name="Level" type="CSGCombiner3D" parent="." unique_id=797356566]
 use_collision = true
 
-[node name="Outer" type="CSGBox3D" parent="Level"]
+[node name="Outer" type="CSGBox3D" parent="Level" unique_id=804656469]
 size = Vector3(42, 18, 42)
 material = SubResource("WallMat")
 
-[node name="Inner" type="CSGBox3D" parent="Level"]
+[node name="Inner" type="CSGBox3D" parent="Level" unique_id=1155601480]
 operation = 2
 size = Vector3(40, 16, 40)
 material = SubResource("WallMat")
 
-[node name="PillarA" type="CSGBox3D" parent="Level"]
+[node name="PillarA" type="CSGBox3D" parent="Level" unique_id=76889021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
 size = Vector3(3, 16, 3)
 material = SubResource("PillarMat")
 
-[node name="PillarB" type="CSGBox3D" parent="Level"]
+[node name="PillarB" type="CSGBox3D" parent="Level" unique_id=1622281174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 3)
 size = Vector3(3, 16, 3)
 material = SubResource("PillarMat")
 
-[node name="Block" type="CSGBox3D" parent="Level"]
+[node name="Block" type="CSGBox3D" parent="Level" unique_id=805928820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, -2)
 size = Vector3(6, 3, 6)
 material = SubResource("PillarMat")
 
-[node name="Ring" type="CSGTorus3D" parent="Level"]
+[node name="Ring" type="CSGTorus3D" parent="Level" unique_id=1399756336]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -10)
 inner_radius = 2.5
 outer_radius = 3.2
@@ -79,70 +79,98 @@ sides = 32
 ring_sides = 8
 material = SubResource("RingMat")
 
-[node name="PanelLeft" type="CSGBox3D" parent="Level"]
+[node name="PanelLeft" type="CSGBox3D" parent="Level" unique_id=175248022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 2, -6)
 size = Vector3(0.4, 1.5, 8)
 material = SubResource("PanelMat")
 
-[node name="PanelRight" type="CSGBox3D" parent="Level"]
+[node name="PanelRight" type="CSGBox3D" parent="Level" unique_id=1846622191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.9, -2, 6)
 size = Vector3(0.4, 1.5, 8)
 material = SubResource("PanelMat")
 
-[node name="PanelBack" type="CSGBox3D" parent="Level"]
+[node name="PanelBack" type="CSGBox3D" parent="Level" unique_id=1098062122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -19.9)
 size = Vector3(10, 1.5, 0.4)
 material = SubResource("PanelMat")
 
-[node name="PanelFloor" type="CSGBox3D" parent="Level"]
+[node name="PanelFloor" type="CSGBox3D" parent="Level" unique_id=1154884609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.9, 6)
 size = Vector3(1.5, 0.4, 14)
 material = SubResource("PanelMat")
 
-[node name="RedLight" type="OmniLight3D" parent="."]
+[node name="Outer2" type="CSGBox3D" parent="Level" unique_id=475736690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -104.61832)
+size = Vector3(32, 18, 42)
+material = SubResource("WallMat")
+
+[node name="Inner2" type="CSGBox3D" parent="Level" unique_id=431508526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -104.61832)
+operation = 2
+size = Vector3(28, 16, 40)
+material = SubResource("WallMat")
+
+[node name="Outer3" type="CSGBox3D" parent="Level" unique_id=1989062017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.0560389, 0, 0, -51.85576)
+size = Vector3(15, 13, 65)
+material = SubResource("WallMat")
+
+[node name="Inner3" type="CSGBox3D" parent="Level" unique_id=377097661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.8953197, 0, 0, -53.107536)
+operation = 2
+size = Vector3(10, 10, 40)
+material = SubResource("WallMat")
+
+[node name="RedLight" type="OmniLight3D" parent="." unique_id=1101352654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 5, -14)
 light_color = Color(1, 0.3, 0.2, 1)
 light_energy = 3.0
 shadow_enabled = true
 omni_range = 18.0
 
-[node name="BlueLight" type="OmniLight3D" parent="."]
+[node name="BlueLight" type="OmniLight3D" parent="." unique_id=62432349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -4, -12)
 light_color = Color(0.3, 0.55, 1, 1)
 light_energy = 3.0
 shadow_enabled = true
 omni_range = 18.0
 
-[node name="WarmLight" type="OmniLight3D" parent="."]
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=1107841847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 12)
 light_color = Color(1, 0.85, 0.6, 1)
 light_energy = 1.5
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Ship" type="CharacterBody3D" parent="." node_paths=PackedStringArray("speed_label")]
+[node name="Ship" type="CharacterBody3D" parent="." unique_id=1226434460 node_paths=PackedStringArray("speed_label", "boost_counter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
 motion_mode = 1
 script = ExtResource("1_ship")
+thrust = 15.0
+max_speed = 4.0
+linear_damping = 1.0
+boost_multiplier = 15.0
+bounciness = 0.8
 speed_label = NodePath("../HUD/SpeedLabel")
+boost_counter = NodePath("../HUD/BoostCounter")
 
-[node name="CollisionShape" type="CollisionShape3D" parent="Ship"]
+[node name="CollisionShape" type="CollisionShape3D" parent="Ship" unique_id=1463450532]
 shape = SubResource("ShipShape")
 
-[node name="Camera" type="Camera3D" parent="Ship"]
+[node name="Camera" type="Camera3D" parent="Ship" unique_id=330381833]
 current = true
 fov = 80.0
 
-[node name="Headlight" type="SpotLight3D" parent="Ship"]
+[node name="Headlight" type="SpotLight3D" parent="Ship" unique_id=1089159235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.2)
 light_energy = 3.0
 shadow_enabled = true
 spot_range = 35.0
 spot_angle = 25.0
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=509553361]
 
-[node name="SpeedLabel" type="Label" parent="HUD"]
+[node name="SpeedLabel" type="Label" parent="HUD" unique_id=2038940776]
 offset_left = 20.0
 offset_top = 16.0
 offset_right = 400.0
@@ -150,7 +178,7 @@ offset_bottom = 50.0
 theme_override_font_sizes/font_size = 22
 text = "Speed: 0.0 m/s"
 
-[node name="Crosshair" type="Label" parent="HUD"]
+[node name="Crosshair" type="Label" parent="HUD" unique_id=415966875]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -167,7 +195,7 @@ text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Help" type="Label" parent="HUD"]
+[node name="Help" type="Label" parent="HUD" unique_id=335166743]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -178,3 +206,19 @@ offset_bottom = -16.0
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0.6)
 text = "Mouse: look   WASD: move   Space / Ctrl: up / down   Q / E: roll   Shift: boost   Tab: free mouse   Esc: quit"
+
+[node name="BoostCounter" type="Label" parent="HUD" unique_id=1442334096]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 400.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 22
+text = "100"
+horizontal_alignment = 2
+
+[node name="WarmLight2" type="OmniLight3D" parent="." unique_id=1671322082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -104.01624)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 1.5
+shadow_enabled = true
+omni_range = 16.0
