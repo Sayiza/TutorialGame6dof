@@ -24,11 +24,9 @@ metallic = 0.3
 roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="PillarMat"]
-albedo_color = Color(1, 0.99607843, 0.99215686, 1)
+albedo_color = Color(0.55, 0.48, 0.42, 1)
 metallic = 0.6
 roughness = 0.4
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
 
 [sub_resource type="StandardMaterial3D" id="PanelMat"]
 albedo_color = Color(0.1, 0.6, 0.7, 1)
@@ -55,7 +53,6 @@ size = Vector3(44, 20, 44)
 material = SubResource("WallMat")
 
 [node name="Inner" type="CSGBox3D" parent="Level" unique_id=901083005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027031898, 0, -0.024000168)
 operation = 2
 size = Vector3(40, 16, 40)
 material = SubResource("WallMat")
@@ -68,7 +65,7 @@ material = SubResource("PillarMat")
 [node name="PillarB" type="CSGBox3D" parent="Level" unique_id=2117635597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 3)
 size = Vector3(3, 16, 3)
-material = SubResource("StandardMaterial3D_1bvp3")
+material = SubResource("PillarMat")
 
 [node name="Block" type="CSGBox3D" parent="Level" unique_id=750360503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, -2)
@@ -89,9 +86,6 @@ material = SubResource("PanelMat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -19.9)
 size = Vector3(10, 1.5, 0.4)
 material = SubResource("PanelMat")
-
-[node name="Pickup" parent="Level" unique_id=1994397280 instance=ExtResource("2_lquwl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.009016514)
 
 [node name="RedLight" type="OmniLight3D" parent="." unique_id=2124199513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 5, -14)
@@ -141,6 +135,9 @@ life = 190
 transform = Transform3D(0.9987567, -0.049850382, 0, 0.049850382, 0.9987567, 0, 0, 0, 1, 0.4629469, -2.608061, 17.680649)
 points = 25
 spin_speed = 15.0
+
+[node name="Pickup" parent="." unique_id=1994397280 instance=ExtResource("2_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, 4)
 
 [node name="Projectiles" type="Node3D" parent="." unique_id=261725569]
 
@@ -228,7 +225,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
 theme_override_font_sizes/font_size = 48
-text = "All targets destroyed!"
+text = "All targets destroyed!
+Press R to play again"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -242,4 +240,4 @@ offset_right = 1400.0
 offset_bottom = -16.0
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0.6)
-text = "Left mouse: fire   Mouse: look   WASD: move   Space / Ctrl: up / down   Q / E: roll   Shift: boost   F: light   Tab: free mouse   Esc: quit"
+text = "Left mouse: fire   Mouse: look   WASD: move   Space / Ctrl: up / down   Q / E: roll   Shift: boost   F: light   R: restart   Tab: free mouse   Esc: quit"

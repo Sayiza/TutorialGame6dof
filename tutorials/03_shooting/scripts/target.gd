@@ -1,6 +1,6 @@
 class_name Target
 extends StaticBody3D
-## A floating target. One hit destroys it.
+## A floating target. It takes a few hits, then explodes.
 ##
 ## It does not know who keeps the score, and it does not need to: it just announces
 ## "I was destroyed" with its own signal. Whoever cares can connect to it (main.gd does).
@@ -14,10 +14,15 @@ signal destroyed(points: int)
 @export var points: int = 10
 ## Spin speed in radians per second, just so the targets look alive.
 @export var spin_speed: float = 0.8
-
+## Each hit takes HIT_DAMAGE. 100 = 3 hits (100, 60, 20, gone). Target6 has 190 = 5 hits.
 @export var life: int = 100
-
+## Created where the target was, when it is destroyed.
 @export var explosion_scene: PackedScene
+
+## Damage of one bullet. A const, because nothing changes it yet. Once there are different
+## weapons, the bullet should bring its own damage: hit(damage).
+const HIT_DAMAGE := 40
+
 
 func _physics_process(delta: float) -> void:
 	# Spin the visible model only. The collision shape is a sphere, it doesn't need to turn.
@@ -31,13 +36,25 @@ func hit() -> void:
 	if is_queued_for_deletion():
 		return
 
-	life = life - 40
-	
-	if life < 0.0:
-		destroyed.emit(points)
-		var explosion_instance = explosion_scene.instantiate() as Explosion
-		get_parent().add_child(explosion_instance)
-		explosion_instance.global_position = self.global_position
-		queue_free()
-	
-	$Model.rotate_z( 1 ) 
+	life -= HIT_DAMAGE
+	if life > 0:
+		# Still alive: visible feedback, a jolt of the model.
+		$Model.rotate_z(1.0)
+		return
+
+	destroyed.emit(points)
+	_explode()
+	queue_free()
+
+
+func _explode() -> void:
+	if explosion_scene == null:
+		return
+	var explosion := explosion_scene.instantiate() as Explosion
+	# Not a child of the target: we are about to be deleted, and our children with us.
+	# Our parent (Targets) stays, so the explosion goes there.
+	# The same parent also means the same coordinate system, so our local position is
+	# also the right local position for the explosion. That's why "position" (local) can
+	# be set BEFORE add_child; "global_position" only works once the node is in the tree.
+	explosion.position = position
+	get_parent().add_child(explosion)

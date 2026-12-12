@@ -37,6 +37,8 @@ extends CharacterBody3D
 @export var fire_interval: float = 0.12
 ## Bullet speed in m/s, relative to the ship.
 @export var bullet_speed: float = 40.0
+## Bullets when full. The ship starts full, and a pickup fills it up again.
+@export var max_ammo: int = 30
 
 @export_group("HUD")
 @export var speed_label: Label
@@ -44,11 +46,16 @@ extends CharacterBody3D
 var _mouse_delta := Vector2.ZERO  # mouse movement collected since the last physics step
 var _turn_rate := Vector3.ZERO    # current keyboard turn rate: x = pitch, y = yaw, z = roll
 var _fire_cooldown := 0.0         # seconds until the gun may fire again
-var _muzzle_l_r := true
-var _ammo := 30
+var _muzzle_l_r := true           # true = next shot from Muzzle, false = from Muzzle2
+var _ammo := 0                    # bullets left; filled in _ready()
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# Not "var _ammo := max_ammo" up there: initializers run when the object is created,
+	# BEFORE the values from the Inspector are applied. So it would always get the default 30,
+	# even if you set max_ammo to 50 in main.tscn. In _ready() the exports are set.
+	_ammo = max_ammo
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -74,25 +81,24 @@ func _physics_process(delta: float) -> void:
 	_shoot(delta)
 
 	if speed_label:
-		speed_label.text = "Speed: %.1f m/s; Ammo: %.1f" % [velocity.length() , _ammo ]
+		# %.1f = float with 1 decimal, %d = whole number (an int has no decimals to show).
+		speed_label.text = "Speed: %.1f m/s   Ammo: %d / %d" % [velocity.length(), _ammo, max_ammo]
 
 
 func _shoot(delta: float) -> void:
 	# A cooldown counter instead of a Timer node: it counts down in the fixed physics step,
 	# so the fire rate is exactly the same on every PC (that will matter for multiplayer).
-	
 	_fire_cooldown = maxf(_fire_cooldown - delta, 0.0)
 	if not Input.is_action_pressed("fire") or _fire_cooldown > 0.0:
 		return
 	if bullet_scene == null or bullet_parent == null:
 		push_warning("Ship: set bullet_scene and bullet_parent in the Inspector.")
 		return
-		
-	_ammo -= 1
-	if _ammo < 0:
-		_ammo = 0
+	# Check first, then spend: the ammo can never go below 0, so there is nothing to repair.
+	if _ammo <= 0:
 		return
-		
+
+	_ammo -= 1
 	_fire_cooldown = fire_interval
 
 	# 1. Build a new bullet from the blueprint. It exists now, but is not in the tree yet:
@@ -106,12 +112,12 @@ func _shoot(delta: float) -> void:
 	# 3. Put it at the muzzle, pointing where the ship points. global_transform is the
 	#    position and rotation in WORLD space, no matter who the parent is. The Muzzle sits
 	#    inside the ship's collision sphere, so it is never inside a wall (see the README).
+	#    Twin guns: the bool picks the muzzle and flips after every shot.
 	if _muzzle_l_r:
 		bullet.global_transform = $Muzzle.global_transform
 	else:
 		bullet.global_transform = $Muzzle2.global_transform
-	
-	_muzzle_l_r = !_muzzle_l_r
+	_muzzle_l_r = not _muzzle_l_r
 
 	# 4. The bullet flies forward (-Z of the ship) and also keeps the ship's own velocity.
 	#    Without "+ velocity", flying forward fast and shooting would let you catch up with
@@ -161,6 +167,7 @@ func _move_ship(delta: float) -> void:
 		if velocity.dot(normal) < 0.0:
 			velocity = velocity.bounce(normal) * bounciness
 
-func add_ammo() -> void:
-	if _ammo < 30:
-		_ammo = 30
+
+# Called by a Pickup that the ship flew through.
+func refill_ammo() -> void:
+	_ammo = max_ammo

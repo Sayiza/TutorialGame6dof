@@ -42,6 +42,10 @@ func _on_target_destroyed(points: int) -> void:
 func _update_hud() -> void:
 	score_label.text = "Score: %d   Targets left: %d" % [_score, _targets_left]
 
+
+# R restarts at any time, not only after the last target: handy while testing.
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("restart_game"):
+		# Throws the whole scene away and loads main.tscn again from disk: score, targets,
+		# pickups and ship all start fresh. Nothing to reset by hand.
 		get_tree().reload_current_scene()
