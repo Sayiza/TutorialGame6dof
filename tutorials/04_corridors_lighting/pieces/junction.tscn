@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/junction.gd" id="1_junction"]
+[ext_resource type="Material" path="res://materials/tunnel_wall.tres" id="2_wall"]
+[ext_resource type="Material" path="res://materials/light_strip.tres" id="3_strip"]
+
+[node name="Junction" type="Node3D"]
+script = ExtResource("1_junction")
+
+[node name="Shell" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Outer" type="CSGBox3D" parent="Shell"]
+size = Vector3(10, 10, 10)
+material = ExtResource("2_wall")
+
+[node name="Inner" type="CSGBox3D" parent="Shell"]
+operation = 2
+size = Vector3(9, 9, 9)
+material = ExtResource("2_wall")
+
+[node name="TrimNE" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 0, -4.35)
+size = Vector3(0.3, 9, 0.3)
+material = ExtResource("3_strip")
+
+[node name="TrimNW" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 0, -4.35)
+size = Vector3(0.3, 9, 0.3)
+material = ExtResource("3_strip")
+
+[node name="TrimSE" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.35, 0, 4.35)
+size = Vector3(0.3, 9, 0.3)
+material = ExtResource("3_strip")
+
+[node name="TrimSW" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 0, 4.35)
+size = Vector3(0.3, 9, 0.3)
+material = ExtResource("3_strip")
+
+[node name="HoleNorth" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.25)
+visible = false
+operation = 2
+polygon = PackedVector2Array(2.5, 1.03553, 1.03553, 2.5, -1.03553, 2.5, -2.5, 1.03553, -2.5, -1.03553, -1.03553, -2.5, 1.03553, -2.5, 2.5, -1.03553)
+depth = 1.0
+material = ExtResource("2_wall")
+
+[node name="HoleSouth" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 4.25)
+visible = false
+operation = 2
+polygon = PackedVector2Array(2.5, 1.03553, 1.03553, 2.5, -1.03553, 2.5, -2.5, 1.03553, -2.5, -1.03553, -1.03553, -2.5, 1.03553, -2.5, 2.5, -1.03553)
+depth = 1.0
+material = ExtResource("2_wall")
+
+[node name="HoleEast" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.25, 0, 0)
+visible = false
+operation = 2
+polygon = PackedVector2Array(2.5, 1.03553, 1.03553, 2.5, -1.03553, 2.5, -2.5, 1.03553, -2.5, -1.03553, -1.03553, -2.5, 1.03553, -2.5, 2.5, -1.03553)
+depth = 1.0
+material = ExtResource("2_wall")
+
+[node name="HoleWest" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.25, 0, 0)
+visible = false
+operation = 2
+polygon = PackedVector2Array(2.5, 1.03553, 1.03553, 2.5, -1.03553, 2.5, -2.5, 1.03553, -2.5, -1.03553, -1.03553, -2.5, 1.03553, -2.5, 2.5, -1.03553)
+depth = 1.0
+material = ExtResource("2_wall")
+
+[node name="HoleUp" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 4.25, 0)
+visible = false
+operation = 2
+polygon = PackedVector2Array(2.5, 1.03553, 1.03553, 2.5, -1.03553, 2.5, -2.5, 1.03553, -2.5, -1.03553, -1.03553, -2.5, 1.03553, -2.5, 2.5, -1.03553)
+depth = 1.0
+material = ExtResource("2_wall")
+
+[node name="HoleDown" type="CSGPolygon3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -4.25, 0)
+visible = false
+operation = 2
+polygon = PackedVector2Array(2.5, 1.03553, 1.03553, 2.5, -1.03553, 2.5, -2.5, 1.03553, -2.5, -1.03553, -1.03553, -2.5, 1.03553, -2.5, 2.5, -1.03553)
+depth = 1.0
+material = ExtResource("2_wall")
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 9.0
