@@ -41,3 +41,7 @@ func _on_target_destroyed(points: int) -> void:
 
 func _update_hud() -> void:
 	score_label.text = "Score: %d   Targets left: %d" % [_score, _targets_left]
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("restart_game"):
+		get_tree().reload_current_scene()

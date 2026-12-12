@@ -48,14 +48,14 @@ Main (Node3D)                        + main.gd: score, "all targets destroyed"
 │   ├── CollisionShape, Camera, Headlight
 │   └── Muzzle (Marker3D)            where bullets start
 └── HUD (CanvasLayer)
-    └── SpeedLabel, ScoreLabel, Crosshair, MessageLabel, Help
+	└── SpeedLabel, ScoreLabel, Crosshair, MessageLabel, Help
 
 target.tscn
 Target (StaticBody3D)                + target.gd, in group "targets"
 ├── CollisionShape                   sphere, radius 0.9
 └── Model (Node3D)                   spins; holds the visible meshes
-    ├── Core (MeshInstance3D)
-    └── Ring (MeshInstance3D)
+	├── Core (MeshInstance3D)
+	└── Ring (MeshInstance3D)
 
 bullet.tscn
 Bullet (Node3D)                      + bullet.gd
@@ -131,7 +131,7 @@ destroyed.emit(points)
 **3. Connecting in code.** `main.gd` connects to every target when the game starts:
 ```gdscript
 for target: Target in get_tree().get_nodes_in_group("targets"):
-    target.destroyed.connect(_on_target_destroyed)
+	target.destroyed.connect(_on_target_destroyed)
 ```
 `_on_target_destroyed` without `()` is the function itself (like a method reference
 `this::onTargetDestroyed` in Java), not a call. When a target emits `destroyed(25)`,

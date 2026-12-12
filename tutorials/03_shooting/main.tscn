@@ -1,9 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bp7b3c2ds0ctj"]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="Script" path="res://scripts/ship.gd" id="2_ship"]
-[ext_resource type="PackedScene" path="res://bullet.tscn" id="3_bullet"]
-[ext_resource type="PackedScene" path="res://target.tscn" id="4_target"]
+[ext_resource type="Script" uid="uid://bpyqjvqkh6rdd" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://jocei30nunw0" path="res://pickup.tscn" id="2_lquwl"]
+[ext_resource type="Script" uid="uid://ccahpdpjgcyuv" path="res://scripts/ship.gd" id="2_ship"]
+[ext_resource type="PackedScene" uid="uid://cvoa7xxwwkngu" path="res://bullet.tscn" id="3_bullet"]
+[ext_resource type="PackedScene" uid="uid://d4nn0ocm3ie3o" path="res://target.tscn" id="4_target"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
@@ -23,9 +24,11 @@ metallic = 0.3
 roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="PillarMat"]
-albedo_color = Color(0.55, 0.48, 0.42, 1)
+albedo_color = Color(1, 0.99607843, 0.99215686, 1)
 metallic = 0.6
 roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
 
 [sub_resource type="StandardMaterial3D" id="PanelMat"]
 albedo_color = Color(0.1, 0.6, 0.7, 1)
@@ -36,102 +39,112 @@ emission_energy_multiplier = 2.5
 [sub_resource type="SphereShape3D" id="ShipShape"]
 radius = 0.6
 
-[node name="Main" type="Node3D" node_paths=PackedStringArray("score_label", "message_label")]
+[node name="Main" type="Node3D" unique_id=1383385846 node_paths=PackedStringArray("score_label", "message_label")]
 script = ExtResource("1_main")
 score_label = NodePath("HUD/ScoreLabel")
 message_label = NodePath("HUD/MessageLabel")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=577819795]
 environment = SubResource("Env")
 
-[node name="Level" type="CSGCombiner3D" parent="."]
+[node name="Level" type="CSGCombiner3D" parent="." unique_id=628309566]
 use_collision = true
 
-[node name="Outer" type="CSGBox3D" parent="Level"]
+[node name="Outer" type="CSGBox3D" parent="Level" unique_id=1112644540]
 size = Vector3(44, 20, 44)
 material = SubResource("WallMat")
 
-[node name="Inner" type="CSGBox3D" parent="Level"]
+[node name="Inner" type="CSGBox3D" parent="Level" unique_id=901083005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027031898, 0, -0.024000168)
 operation = 2
 size = Vector3(40, 16, 40)
 material = SubResource("WallMat")
 
-[node name="PillarA" type="CSGBox3D" parent="Level"]
+[node name="PillarA" type="CSGBox3D" parent="Level" unique_id=465950386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
 size = Vector3(3, 16, 3)
 material = SubResource("PillarMat")
 
-[node name="PillarB" type="CSGBox3D" parent="Level"]
+[node name="PillarB" type="CSGBox3D" parent="Level" unique_id=2117635597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 3)
 size = Vector3(3, 16, 3)
-material = SubResource("PillarMat")
+material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="Block" type="CSGBox3D" parent="Level"]
+[node name="Block" type="CSGBox3D" parent="Level" unique_id=750360503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, -2)
 size = Vector3(6, 3, 6)
 material = SubResource("PillarMat")
 
-[node name="PanelLeft" type="CSGBox3D" parent="Level"]
+[node name="PanelLeft" type="CSGBox3D" parent="Level" unique_id=960524501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 2, -6)
 size = Vector3(0.4, 1.5, 8)
 material = SubResource("PanelMat")
 
-[node name="PanelRight" type="CSGBox3D" parent="Level"]
+[node name="PanelRight" type="CSGBox3D" parent="Level" unique_id=1195297826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.9, -2, 6)
 size = Vector3(0.4, 1.5, 8)
 material = SubResource("PanelMat")
 
-[node name="PanelBack" type="CSGBox3D" parent="Level"]
+[node name="PanelBack" type="CSGBox3D" parent="Level" unique_id=1894210626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -19.9)
 size = Vector3(10, 1.5, 0.4)
 material = SubResource("PanelMat")
 
-[node name="RedLight" type="OmniLight3D" parent="."]
+[node name="Pickup" parent="Level" unique_id=1994397280 instance=ExtResource("2_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.009016514)
+
+[node name="RedLight" type="OmniLight3D" parent="." unique_id=2124199513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 5, -14)
 light_color = Color(1, 0.3, 0.2, 1)
 light_energy = 3.0
 shadow_enabled = true
 omni_range = 18.0
 
-[node name="BlueLight" type="OmniLight3D" parent="."]
+[node name="BlueLight" type="OmniLight3D" parent="." unique_id=269368003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -4, -12)
 light_color = Color(0.3, 0.55, 1, 1)
 light_energy = 3.0
 shadow_enabled = true
 omni_range = 18.0
 
-[node name="WarmLight" type="OmniLight3D" parent="."]
+[node name="WarmLight" type="OmniLight3D" parent="." unique_id=1935128719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 12)
 light_color = Color(1, 0.85, 0.6, 1)
 light_energy = 1.5
 shadow_enabled = true
 omni_range = 16.0
 
-[node name="Targets" type="Node3D" parent="."]
+[node name="Targets" type="Node3D" parent="." unique_id=999363525]
 
-[node name="Target1" parent="Targets" instance=ExtResource("4_target")]
+[node name="Target1" parent="Targets" unique_id=1749439175 instance=ExtResource("4_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -6)
 
-[node name="Target2" parent="Targets" instance=ExtResource("4_target")]
+[node name="Target2" parent="Targets" unique_id=709321111 instance=ExtResource("4_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4, -14)
 
-[node name="Target3" parent="Targets" instance=ExtResource("4_target")]
+[node name="Target3" parent="Targets" unique_id=1194723762 instance=ExtResource("4_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -3, -15)
 
-[node name="Target4" parent="Targets" instance=ExtResource("4_target")]
+[node name="Target4" parent="Targets" unique_id=78757539 instance=ExtResource("4_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -4, 10)
 
-[node name="Target5" parent="Targets" instance=ExtResource("4_target")]
+[node name="Target5" parent="Targets" unique_id=1856856070 instance=ExtResource("4_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 5, 10)
 
-[node name="Target6" parent="Targets" instance=ExtResource("4_target")]
+[node name="Target6" parent="Targets" unique_id=1999797315 instance=ExtResource("4_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 6, -17)
 points = 25
-spin_speed = 3.0
+spin_speed = 15.0
+life = 190
 
-[node name="Projectiles" type="Node3D" parent="."]
+[node name="Target7" parent="Targets" unique_id=1312831301 instance=ExtResource("4_target")]
+transform = Transform3D(0.9987567, -0.049850382, 0, 0.049850382, 0.9987567, 0, 0, 0, 1, 0.4629469, -2.608061, 17.680649)
+points = 25
+spin_speed = 15.0
 
-[node name="Ship" type="CharacterBody3D" parent="." node_paths=PackedStringArray("bullet_parent", "speed_label")]
+[node name="Projectiles" type="Node3D" parent="." unique_id=261725569]
+
+[node name="Ship" type="CharacterBody3D" parent="." unique_id=1992921036 node_paths=PackedStringArray("bullet_parent", "speed_label")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
 collision_layer = 2
 collision_mask = 5
@@ -141,26 +154,29 @@ bullet_scene = ExtResource("3_bullet")
 bullet_parent = NodePath("../Projectiles")
 speed_label = NodePath("../HUD/SpeedLabel")
 
-[node name="CollisionShape" type="CollisionShape3D" parent="Ship"]
+[node name="CollisionShape" type="CollisionShape3D" parent="Ship" unique_id=1072612469]
 shape = SubResource("ShipShape")
 
-[node name="Camera" type="Camera3D" parent="Ship"]
+[node name="Camera" type="Camera3D" parent="Ship" unique_id=94639854]
 current = true
 fov = 80.0
 
-[node name="Headlight" type="SpotLight3D" parent="Ship"]
+[node name="Headlight" type="SpotLight3D" parent="Ship" unique_id=2116753751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.2)
 light_energy = 3.0
 shadow_enabled = true
 spot_range = 35.0
 spot_angle = 25.0
 
-[node name="Muzzle" type="Marker3D" parent="Ship"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.3)
+[node name="Muzzle" type="Marker3D" parent="Ship" unique_id=1571961380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.25, -0.3)
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="Muzzle2" type="Marker3D" parent="Ship" unique_id=667489373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.25, -0.3)
 
-[node name="SpeedLabel" type="Label" parent="HUD"]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1710004042]
+
+[node name="SpeedLabel" type="Label" parent="HUD" unique_id=25805964]
 offset_left = 20.0
 offset_top = 16.0
 offset_right = 400.0
@@ -168,7 +184,7 @@ offset_bottom = 50.0
 theme_override_font_sizes/font_size = 22
 text = "Speed: 0.0 m/s"
 
-[node name="ScoreLabel" type="Label" parent="HUD"]
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=423977258]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -181,7 +197,7 @@ theme_override_font_sizes/font_size = 22
 text = "Score: 0"
 horizontal_alignment = 2
 
-[node name="Crosshair" type="Label" parent="HUD"]
+[node name="Crosshair" type="Label" parent="HUD" unique_id=1039506063]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -198,7 +214,7 @@ text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MessageLabel" type="Label" parent="HUD"]
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=922241898]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -216,7 +232,7 @@ text = "All targets destroyed!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Help" type="Label" parent="HUD"]
+[node name="Help" type="Label" parent="HUD" unique_id=985531407]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0

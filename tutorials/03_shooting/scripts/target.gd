@@ -15,6 +15,9 @@ signal destroyed(points: int)
 ## Spin speed in radians per second, just so the targets look alive.
 @export var spin_speed: float = 0.8
 
+@export var life: int = 100
+
+@export var explosion_scene: PackedScene
 
 func _physics_process(delta: float) -> void:
 	# Spin the visible model only. The collision shape is a sphere, it doesn't need to turn.
@@ -28,5 +31,13 @@ func hit() -> void:
 	if is_queued_for_deletion():
 		return
 
-	destroyed.emit(points)
-	queue_free()
+	life = life - 40
+	
+	if life < 0.0:
+		destroyed.emit(points)
+		var explosion_instance = explosion_scene.instantiate() as Explosion
+		get_parent().add_child(explosion_instance)
+		explosion_instance.global_position = self.global_position
+		queue_free()
+	
+	$Model.rotate_z( 1 ) 

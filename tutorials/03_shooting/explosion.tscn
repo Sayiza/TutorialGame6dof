@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cpi626nvcikbe"]
+
+[ext_resource type="Script" uid="uid://da6t1nm2b5pyf" path="res://scripts/explosion.gd" id="1_q7epf"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hjb8m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_odlsx"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hjb8m"]
+material = SubResource("StandardMaterial3D_odlsx")
+radius = 0.3
+
+[sub_resource type="Skin" id="Skin_r6c0r"]
+
+[node name="Explosion" type="Node3D" unique_id=1130738198]
+script = ExtResource("1_q7epf")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=679358842]
+emitting = false
+amount = 30
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_hjb8m")
+draw_pass_1 = SubResource("SphereMesh_hjb8m")
+draw_skin = SubResource("Skin_r6c0r")
+
+[connection signal="finished" from="GPUParticles3D" to="." method="_on_gpu_particles_3d_finished"]
