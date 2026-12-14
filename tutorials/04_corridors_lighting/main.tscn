@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://vb8lluclwdht"]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="Script" path="res://scripts/lighting_panel.gd" id="2_panel"]
-[ext_resource type="PackedScene" path="res://assets/corridor.gltf" id="3_corridor"]
-[ext_resource type="PackedScene" path="res://pieces/junction.tscn" id="4_junction"]
-[ext_resource type="PackedScene" path="res://target.tscn" id="5_target"]
-[ext_resource type="PackedScene" path="res://pickup.tscn" id="6_pickup"]
-[ext_resource type="Script" path="res://scripts/ship.gd" id="7_ship"]
-[ext_resource type="PackedScene" path="res://bullet.tscn" id="8_bullet"]
+[ext_resource type="Script" uid="uid://bpyqjvqkh6rdd" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://sme0q8vh16gp" path="res://scripts/lighting_panel.gd" id="2_panel"]
+[ext_resource type="PackedScene" uid="uid://c5xb0v11mob8v" path="res://assets/corridor.gltf" id="3_corridor"]
+[ext_resource type="PackedScene" uid="uid://b2awaxcgts38t" path="res://pieces/junction.tscn" id="4_junction"]
+[ext_resource type="Script" uid="uid://dppc2s0vqyns8" path="res://scripts/light_flicker.gd" id="4_kek77"]
+[ext_resource type="PackedScene" uid="uid://d4nn0ocm3ie3o" path="res://target.tscn" id="5_target"]
+[ext_resource type="PackedScene" uid="uid://jocei30nunw0" path="res://pickup.tscn" id="6_pickup"]
+[ext_resource type="Script" uid="uid://ccahpdpjgcyuv" path="res://scripts/ship.gd" id="7_ship"]
+[ext_resource type="PackedScene" uid="uid://cvoa7xxwwkngu" path="res://bullet.tscn" id="8_bullet"]
 
 [sub_resource type="Environment" id="Env"]
 background_mode = 1
-background_color = Color(0, 0, 0, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.25, 0.28, 0.35, 1)
 ambient_light_energy = 0.1
@@ -25,15 +25,17 @@ glow_bloom = 0.05
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.01
 
+[sub_resource type="BoxMesh" id="BoxMesh_lfxu0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hjb8m"]
+emission_enabled = true
+
 [sub_resource type="FastNoiseLite" id="FogNoise"]
 frequency = 0.05
 
 [sub_resource type="NoiseTexture3D" id="FogNoiseTex"]
-width = 64
-height = 64
-depth = 64
-seamless = true
 noise = SubResource("FogNoise")
+seamless = true
 
 [sub_resource type="FogMaterial" id="SteamFog"]
 density = 0.35
@@ -44,126 +46,147 @@ density_texture = SubResource("FogNoiseTex")
 [sub_resource type="SphereShape3D" id="ShipShape"]
 radius = 0.6
 
-[node name="Main" type="Node3D" node_paths=PackedStringArray("score_label", "message_label")]
+[node name="Main" type="Node3D" unique_id=2111261943 node_paths=PackedStringArray("score_label", "message_label")]
 script = ExtResource("1_main")
 score_label = NodePath("HUD/ScoreLabel")
 message_label = NodePath("HUD/MessageLabel")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=265998201]
 environment = SubResource("Env")
 
-[node name="LightingPanel" type="Node" parent="." node_paths=PackedStringArray("world_environment", "label")]
+[node name="LightingPanel" type="Node" parent="." unique_id=513950644 node_paths=PackedStringArray("world_environment", "label")]
 script = ExtResource("2_panel")
 world_environment = NodePath("../WorldEnvironment")
 label = NodePath("../HUD/LightingLabel")
 
-[node name="Level" type="Node3D" parent="."]
+[node name="Level" type="Node3D" parent="." unique_id=1371395665]
 
-[node name="Junctions" type="Node3D" parent="Level"]
+[node name="Junctions" type="Node3D" parent="Level" unique_id=1483974737]
 
-[node name="J0_Start" parent="Level/Junctions" instance=ExtResource("4_junction")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="J0_Start" parent="Level/Junctions" unique_id=1504746646 instance=ExtResource("4_junction")]
 open_north = true
 open_east = true
-lamp_color = Color(1, 0.85, 0.6, 1)
+open_west = true
+lamp_energy = 10.0
+light_flicker = true
 
-[node name="J1" parent="Level/Junctions" instance=ExtResource("4_junction")]
+[node name="CSGMesh3D" type="CSGMesh3D" parent="Level/Junctions/J0_Start" unique_id=1109216117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+mesh = SubResource("BoxMesh_lfxu0")
+material = SubResource("StandardMaterial3D_hjb8m")
+script = ExtResource("4_kek77")
+is_flickering = true
+
+[node name="J1" parent="Level/Junctions" unique_id=373986461 instance=ExtResource("4_junction")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
 open_south = true
 open_up = true
 lamp_color = Color(1, 0.3, 0.2, 1)
 
-[node name="J2" parent="Level/Junctions" instance=ExtResource("4_junction")]
+[node name="J2" parent="Level/Junctions" unique_id=1427060064 instance=ExtResource("4_junction")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, -30)
-open_down = true
 open_east = true
+open_down = true
 lamp_color = Color(0.3, 0.55, 1, 1)
 
-[node name="J3_Steam" parent="Level/Junctions" instance=ExtResource("4_junction")]
+[node name="J3_Steam" parent="Level/Junctions" unique_id=43395146 instance=ExtResource("4_junction")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 20, -30)
-open_west = true
 open_south = true
+open_west = true
 lamp_color = Color(0.5, 1, 0.6, 1)
 
-[node name="J4" parent="Level/Junctions" instance=ExtResource("4_junction")]
+[node name="J4" parent="Level/Junctions" unique_id=1759556890 instance=ExtResource("4_junction")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 20, 0)
 open_north = true
 open_down = true
 lamp_color = Color(0.8, 0.4, 1, 1)
 
-[node name="J5" parent="Level/Junctions" instance=ExtResource("4_junction")]
+[node name="J5" parent="Level/Junctions" unique_id=1473078329 instance=ExtResource("4_junction")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
-open_up = true
 open_west = true
+open_up = true
 lamp_color = Color(1, 0.6, 0.2, 1)
 
-[node name="Corridors" type="Node3D" parent="Level"]
+[node name="J3" parent="Level/Junctions" unique_id=352614530 instance=ExtResource("4_junction")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+open_east = true
+lamp_color = Color(0.3, 0.55, 1, 1)
 
-[node name="Corridor1" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridors" type="Node3D" parent="Level" unique_id=221894242]
+
+[node name="Corridor1" parent="Level/Corridors" unique_id=324241912 instance=ExtResource("3_corridor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 
-[node name="Corridor2" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor2" parent="Level/Corridors" unique_id=1963945980 instance=ExtResource("3_corridor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
 
-[node name="Corridor3" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor3" parent="Level/Corridors" unique_id=375867749 instance=ExtResource("3_corridor")]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 10, -30)
 
-[node name="Corridor4" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor4" parent="Level/Corridors" unique_id=480685577 instance=ExtResource("3_corridor")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 20, -30)
 
-[node name="Corridor5" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor5" parent="Level/Corridors" unique_id=555758816 instance=ExtResource("3_corridor")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 20, -30)
 
-[node name="Corridor6" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor6" parent="Level/Corridors" unique_id=101464233 instance=ExtResource("3_corridor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 20, -20)
 
-[node name="Corridor7" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor7" parent="Level/Corridors" unique_id=1805220288 instance=ExtResource("3_corridor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 20, -10)
 
-[node name="Corridor8" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor8" parent="Level/Corridors" unique_id=397065710 instance=ExtResource("3_corridor")]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 30, 10, 0)
 
-[node name="Corridor9" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor9" parent="Level/Corridors" unique_id=1754602581 instance=ExtResource("3_corridor")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, 0)
 
-[node name="Corridor10" parent="Level/Corridors" instance=ExtResource("3_corridor")]
+[node name="Corridor10" parent="Level/Corridors" unique_id=2062721683 instance=ExtResource("3_corridor")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 0, 0)
 
-[node name="SteamFog" type="FogVolume" parent="Level"]
+[node name="Corridor11" parent="Level/Corridors" unique_id=832130663 instance=ExtResource("3_corridor")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10, 0, 0)
+
+[node name="Corridor12" parent="Level/Corridors" unique_id=1429311801 instance=ExtResource("3_corridor")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, 0)
+
+[node name="SteamFog" type="FogVolume" parent="Level" unique_id=475797720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 20, -30)
 size = Vector3(9, 9, 9)
-shape = 3
 material = SubResource("SteamFog")
 
-[node name="Targets" type="Node3D" parent="."]
+[node name="Targets" type="Node3D" parent="." unique_id=1738602307]
 
-[node name="Target1" parent="Targets" instance=ExtResource("5_target")]
+[node name="Target1" parent="Targets" unique_id=627270211 instance=ExtResource("5_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -2, -31)
 
-[node name="Target2" parent="Targets" instance=ExtResource("5_target")]
+[node name="Target2" parent="Targets" unique_id=1245789258 instance=ExtResource("5_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 22, -32)
 
-[node name="Target3" parent="Targets" instance=ExtResource("5_target")]
+[node name="Target3" parent="Targets" unique_id=1785922664 instance=ExtResource("5_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 19, -31)
 
-[node name="Target4" parent="Targets" instance=ExtResource("5_target")]
+[node name="Target4" parent="Targets" unique_id=789769557 instance=ExtResource("5_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 18, -28)
 
-[node name="Target5" parent="Targets" instance=ExtResource("5_target")]
+[node name="Target5" parent="Targets" unique_id=407913325 instance=ExtResource("5_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 22, 2)
 
-[node name="Target6" parent="Targets" instance=ExtResource("5_target")]
+[node name="Target6" parent="Targets" unique_id=1449339299 instance=ExtResource("5_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -2, 2)
 points = 25
-life = 190
 spin_speed = 3.0
+life = 190
 
-[node name="Pickup" parent="." instance=ExtResource("6_pickup")]
+[node name="Target7" parent="Targets" unique_id=1312831301 instance=ExtResource("5_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0, 0)
+
+[node name="Pickup" parent="." unique_id=481947470 instance=ExtResource("6_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -30)
 
-[node name="Projectiles" type="Node3D" parent="."]
+[node name="Projectiles" type="Node3D" parent="." unique_id=1992574057]
 
-[node name="Ship" type="CharacterBody3D" parent="." node_paths=PackedStringArray("bullet_parent", "speed_label")]
+[node name="Ship" type="CharacterBody3D" parent="." unique_id=385662386 node_paths=PackedStringArray("bullet_parent", "speed_label")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 collision_layer = 2
 collision_mask = 5
@@ -173,29 +196,29 @@ bullet_scene = ExtResource("8_bullet")
 bullet_parent = NodePath("../Projectiles")
 speed_label = NodePath("../HUD/SpeedLabel")
 
-[node name="CollisionShape" type="CollisionShape3D" parent="Ship"]
+[node name="CollisionShape" type="CollisionShape3D" parent="Ship" unique_id=1417260466]
 shape = SubResource("ShipShape")
 
-[node name="Camera" type="Camera3D" parent="Ship"]
+[node name="Camera" type="Camera3D" parent="Ship" unique_id=793538469]
 current = true
 fov = 80.0
 
-[node name="Headlight" type="SpotLight3D" parent="Ship"]
+[node name="Headlight" type="SpotLight3D" parent="Ship" unique_id=201422722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.2)
 light_energy = 3.0
 shadow_enabled = true
 spot_range = 35.0
 spot_angle = 25.0
 
-[node name="Muzzle" type="Marker3D" parent="Ship"]
+[node name="Muzzle" type="Marker3D" parent="Ship" unique_id=1453836756]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.25, -0.3)
 
-[node name="Muzzle2" type="Marker3D" parent="Ship"]
+[node name="Muzzle2" type="Marker3D" parent="Ship" unique_id=145680388]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.25, -0.3)
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1784646887]
 
-[node name="SpeedLabel" type="Label" parent="HUD"]
+[node name="SpeedLabel" type="Label" parent="HUD" unique_id=610802813]
 offset_left = 20.0
 offset_top = 16.0
 offset_right = 500.0
@@ -203,7 +226,7 @@ offset_bottom = 50.0
 theme_override_font_sizes/font_size = 22
 text = "Speed: 0.0 m/s"
 
-[node name="LightingLabel" type="Label" parent="HUD"]
+[node name="LightingLabel" type="Label" parent="HUD" unique_id=1298972077]
 offset_left = 20.0
 offset_top = 56.0
 offset_right = 400.0
@@ -212,7 +235,7 @@ theme_override_colors/font_color = Color(0.7, 0.9, 1, 0.85)
 theme_override_font_sizes/font_size = 18
 text = "FPS"
 
-[node name="ScoreLabel" type="Label" parent="HUD"]
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1774026630]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -225,7 +248,7 @@ theme_override_font_sizes/font_size = 22
 text = "Score: 0"
 horizontal_alignment = 2
 
-[node name="Crosshair" type="Label" parent="HUD"]
+[node name="Crosshair" type="Label" parent="HUD" unique_id=1725277969]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -242,7 +265,7 @@ text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MessageLabel" type="Label" parent="HUD"]
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1172761484]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -261,7 +284,7 @@ Press R to play again"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Help" type="Label" parent="HUD"]
+[node name="Help" type="Label" parent="HUD" unique_id=1331130020]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0

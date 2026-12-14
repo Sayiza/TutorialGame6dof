@@ -1,4 +1,4 @@
-# Tutorial 04: Corridors & Modern Lighting
+d# Tutorial 04: Corridors & Modern Lighting
 
 The ship and the targets from tutorial 03, but no longer in one box: a **loop of tunnels** that
 goes up, around and back down again, built from **reusable pieces** on a grid. One of the pieces

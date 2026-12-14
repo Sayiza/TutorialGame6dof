@@ -48,6 +48,7 @@ extends Node3D
 	set(value):
 		lamp_energy = value
 		_update()
+@export var light_flicker := false
 
 
 func _ready() -> void:
